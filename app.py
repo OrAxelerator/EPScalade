@@ -115,6 +115,10 @@ def seance():
 def storage():
     return render_template("storage.html")
 
+@app.route("/saisie")
+def saisie():
+    return render_template("saisie.html")
+
 @app.route("/api/groupes")
 def get_groupes():
     grp_datas = []

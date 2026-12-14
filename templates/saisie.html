@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saisie d'une performance</title>
+</head>
+<body>
+    <div id="etape1">
+        <h2>Jusqu'où tu es monté ?</h2>
+        <label><input type="radio" name="hauteur" value="1"> Dégaine 1</label>
+        <label><input type="radio" name="hauteur" value="2"> Dégaine 2</label>
+        <label><input type="radio" name="hauteur" value="3"> Dégaine 3</label>
+        <label><input type="radio" name="hauteur" value="4"> Dégaine 4</label>
+        <label><input type="radio" name="hauteur" value="top"> Top</label>
+        <button id="suivant1" type="button">Suivant</button>
+    </div>
+
+    <div id="etape2" hidden>
+        <h2>Comment as-tu grimpé ?</h2>
+        <label><input type="radio" name="type" value="moulinette"> Moulinette</label>
+        <label><input type="radio" name="type" value="moulitete"> Moulitête</label>
+        <button id="valider" type="button">Confirmer</button>
+    </div>
+
+    <div id="etape3" hidden>
+        <p id="recap"></p>
+        <button id="submit" type="button">Valider</button>
+    </div>
+
+    <script src="{{ url_for('static', filename='saisi.js') }}"></script>
+</body>
+</html>
