@@ -39,3 +39,17 @@ rajouter des champs de saisie NOM/PRENOM avec des boutons Commit et Sync
 Au chargement, on écrit le contenu de localStorage dans data
 Quand commit est click, ajoute les données saisies par USER sous forme d'un objet {nom: , prenom: }
 Quand on Sync, cela écrit da ns localStorage
+
+
+---
+
+### Liste des routes:
+
+``/api/groupes``
+``/api/relias``
+``/``
+``/seance`` => local storage
+``/upload_page`` => prof upload ficheri .ods
+``/``
+``/``
+``/``

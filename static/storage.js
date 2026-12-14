@@ -1,3 +1,39 @@
+const STORAGE_KEY_groupe = "climbing_groupe_v1"
+const GROUPES_ENDPOINT = "/api/groupes"
+const STORAGE_KEY_relai = "climbing_relai_v1"
+const RELAIS_ENDPOINT = "/api/relais"
+var groupe_data = []
+
+try {
+  const savedGroupes = JSON.parse(localStorage.getItem(STORAGE_KEY_groupe) || "[]")
+  if (Array.isArray(savedGroupes)) {
+    groupe_data = savedGroupes
+  }
+} catch (error) {
+  console.warn("Impossible de lire les groupes sauvegardés", error)
+}
+
+async function loadGroupes() {
+  console.log("laod G");
+  try {
+    const response = await fetch(GROUPES_ENDPOINT)
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`)
+    }
+
+    groupe_data = await response.json()
+    const data_groupes = groupe_data.flatMap(({ eleves }) => eleves)
+    console.log(`const DATA_GROUPES = ${JSON.stringify(data_groupes, null, 2)}`)
+    localStorage.setItem(STORAGE_KEY_groupe, JSON.stringify(groupe_data))
+  
+  } catch {
+    console.warn("porlbme fetch de loadGroupes");
+    // Offline or server error: fall back to the saved snapshot
+  }
+}
+
+loadGroupes()
+
 const frames = document.querySelectorAll("[data-frame]");
 // recup les " div pages" | <section data-frame="step-2" hidden>
 
@@ -8,24 +44,7 @@ const elv_list = document.getElementById("liste_elv");
 // Varaible : "admins" | 1 | 2 | 3 ...
 // pq mettre la   varaible step 2 est pas step 1 ou sur une page expres ou meme en dehors de <section>
 
-GROUPE_DATA = [ 
-    {
-        "groupe": 1,
-        "eleves": [
-            {"id": 1, "nom": "Edlinger", "prenom": "Patrick"},
-            {"id": 2, "nom": "Berhault", "prenom": "Patrick"},
-            {"id": 3, "nom": "Destivelle", "prenom": "Catherine"}
-        ]
-    },
-    {
-        "groupe": 2,
-        "eleves": [
-            {"id": 1, "nom": "Marchaland", "prenom": "Jules"},
-            {"id": 5, "nom": "Coscoy", "prenom": "Chloée"},
-            {"id": 7, "nom": "Raboutou", "prenom": "Brooke"}
-        ]
-    }
-    ]
+
 
 const render = {
   "step-1":() => {console.log("render1 (rien)")},
@@ -60,15 +79,15 @@ function render_step_2() {
   // code dublique au dessu
   elv_list.innerHTML = "";
 
-  for (let i = 0; i < GROUPE_DATA.length; i++){
-    if (GROUPE_DATA[i].groupe == group){ // str==int...
-      GROUPE_DATA[i].eleves.forEach(elv => {
+  for (let i = 0; i < groupe_data.length; i++){
+    if (groupe_data[i].groupe == group){ // str==int...
+      groupe_data[i].eleves.forEach(elv => {
         const li = document.createElement("li");
         const a = document.createElement("a");
-        a.href = `#frame=step-3&group=${group}&elv=${elv.id}`;
+        a.href = `#frame=step-3&group=${group}&elv=${elv.id_eleve}`;
         a.textContent = `n: ${elv.nom}, p: ${elv.prenom}`
         // li.textContent = `n: ${elv.nom}, p: ${elv.prenom}`;
-        li.accessKey = elv.id; // pas le meilleur truc mais ta captÉ
+        li.accessKey = elv.id_eleve; // pas le meilleur truc mais ta captÉ
         li.appendChild(a);
         elv_list.appendChild(li)
       });
@@ -123,6 +142,19 @@ window.addEventListener("hashchange", renderFromHash); // hash => "l'identificat
 renderFromHash();// pq un mettre un a "l'init" alors que semble inutile
 
 
+
+// console.log("test");
+
+// async function load() {
+
+//   const res = await fetch("http://127.0.0.1:5000/api/groupes")
+//   //http://127.0.0.1:5000/api/groupes
+//   return await res.json();
+  
+// }
+// const val = load()
+// console.log("fetch ");
+// console.log(val);
 
 
 
