@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+
+        #drop-zone {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 500px;
+            max-width: 100%;
+            height: 200px;
+            padding: 1em;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            color: slategray;
+            cursor: pointer;
+        }
+
+        #file-input {
+            display: none;
+        }
+    </style>
+
+
+ 
+
+
+ <label id="drop-zone">
+        .CSV drop
+        <input type="file" id="file-input" accept=".csv,text/csv" />
+    </label>
+
+<p id="upload-result" style="color:green"></p>
+
+<a href="/">retournez home</a>
+
+<script src="{{ url_for('static', filename='index.js') }}"></script>
+</body>
+</html>

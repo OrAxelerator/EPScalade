@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+    <title>EPScalade</title>
+</head>
+<body>
+    <h1>EPScalade</h1>
+
+<div id="groupe"><h2>Choisir un groupe</h2>
+
+<ul name="groupe" id="choix_groupe">
+{%for g in groupe%}
+<li>  <a href="/eleves?groupe={{g.groupe}}">Groupe {{g.groupe}}</a>     </li>
+{%endfor%}
+</ul>
+</div>
+
+<script src="{{url_for('static', filename='index.js')}}"></script>
+</body>
+</html>

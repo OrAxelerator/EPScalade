@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Offline Frame Test</title>
+</head>
+<body>
+  <section data-frame="step-1">
+    <h2>Choisir groupe</h2>
+    <ul>
+        <li><a href="#frame=step-2&group=1" data-nav-link>traiter Group1</a></li>
+        <li><a href="#frame=step-2&group=2" data-nav-link>traiter Group2</a></li>
+    </ul>
+  </section>
+
+  <section data-frame="step-2" hidden>
+    <h2>Traitement — Groupe: <span id="active-group">none</span></h2>
+    <ul id="liste_elv">
+        <!-- <li><a href="#frame=step-2&group=1" data-nav-link>traiter Group1</a></li>
+        <li><a href="#frame=step-2&group=2" data-nav-link>traiter Group2</a></li> -->
+    </ul>
+    <a href="#frame=step-1&group=admins" data-nav-link>Back to Step 1</a>
+  </section>
+
+<section data-frame="step-3" hidden>
+    <h2>Traitement — elv: <span id="eleves_id">none</span></h2>
+    <a href="#frame=step-1&group=admins" data-nav-link>Back to Step 1 (dcp faire ici pile de l'histoiruque ?) ou nav <-</a>
+  </section>
+
+  <script src="index.js"></script>
+</body>
+</html>

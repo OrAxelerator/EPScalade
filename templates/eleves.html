@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+    <title>EPScalade</title>
+</head>
+<body>
+    <h1>Séance Groupe <span id="num_group">{{groupe}}</span></h1>
+
+
+<h1>eleves</h1>
+<ul id="choix_eleve">
+{%for x  in eleves%}
+<li>{{x.nom}}  {{x.prenom}}</li>
+{%endfor%}
+</ul>
+
+</body>
+</html>

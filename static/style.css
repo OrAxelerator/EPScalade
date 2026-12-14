@@ -1,0 +1,26 @@
+body {
+    background: white;
+    color: black;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    padding: 80px;
+}
+
+h1 {
+    color: rgb(155, 103, 103);
+}
+
+
+.container { 
+  display: grid;
+  grid-template-columns: auto;
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+#sel_voix{
+    visibility: hidden;
+}
+
+option:hover{
+    
+}
