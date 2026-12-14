@@ -9,14 +9,23 @@
 <body>
     <h1>EPScalade</h1>
 
-<div id="groupe"><h2>Choisir un groupe</h2>
+<nav aria-label="Pages principales">
+    <h2>Pages</h2>
+    <ul>
+        <li><a href="{{ url_for('seance') }}">Séance</a></li>
+        <li><a href="{{ url_for('storage') }}">Stockage</a></li>
+        <li><a href="{{ url_for('upload_page') }}">Importer des élèves</a></li>
+    </ul>
+</nav>
 
-<ul name="groupe" id="choix_groupe">
-{%for g in groupe%}
-<li>  <a href="/eleves?groupe={{g.groupe}}">Groupe {{g.groupe}}</a>     </li>
-{%endfor%}
-</ul>
-</div>
+<section id="groupe">
+    <h2>Élèves par groupe</h2>
+    <ul>
+        {% for g in groupe %}
+        <li><a href="{{ url_for('eleves', groupe=g.groupe) }}">Groupe {{ g.groupe }}</a></li>
+        {% endfor %}
+    </ul>
+</section>
 
 <script src="{{url_for('static', filename='index.js')}}"></script>
 </body>

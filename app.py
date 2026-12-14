@@ -111,6 +111,10 @@ def upload():
 def seance():
     return render_template("/seance.html")
 
+@app.route("/storage")
+def storage():
+    return render_template("storage.html")
+
 @app.route("/api/groupes")
 def get_groupes():
     grp_datas = []
