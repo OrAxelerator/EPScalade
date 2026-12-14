@@ -1,3 +1,4 @@
+from convertisseur import *
 from flask import Flask, jsonify, render_template, request
 import os, sqlite3
 from werkzeug.utils import secure_filename
@@ -94,11 +95,21 @@ def upload():
         return jsonify({"ok": False, "message": "nom de fichier invalide"}), 400
 
     file.save(os.path.join(basedir, 'static', filename))
+    eleves = lire_ods()
+    conn = get_db()
+    cursor = conn.cursor()
+    for elv in eleves:
+        cursor.execute('INSERT INTO eleves values(? ,? ,? )', (elv.nom, elv.prenom, elv.groupe))
+    
     return jsonify({
         "ok": True,
         "message": f"{filename}YES",
         "filename": filename,
     }), 201
+
+@app.route("/seance")
+def seance():
+    return render_template("/seance.html")
 
 @app.route("/api/groupes")
 def get_groupes():
