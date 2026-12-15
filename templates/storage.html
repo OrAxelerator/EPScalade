@@ -16,16 +16,41 @@
   <section data-frame="step-2" hidden>
     <h2>Traitement — Groupe: <span id="active-group">none</span></h2>
     <ul id="liste_elv">
-        <!-- <li><a href="#frame=step-2&group=1" data-nav-link>traiter Group1</a></li>
-        <li><a href="#frame=step-2&group=2" data-nav-link>traiter Group2</a></li> -->
     </ul>
     <a href="#frame=step-1&group=admins" data-nav-link>Back to Step 1</a>
   </section>
 
-<section data-frame="step-3" hidden>
+<!-- <section data-frame="step-3" hidden>
     <h2>Traitement — elv: <span id="eleves_id">none</span></h2>
     <a href="#frame=step-1&group=admins" data-nav-link>Back to Step 1 (dcp faire ici pile de l'histoiruque ?) ou nav <-</a>
-  </section>
+  </section> -->
+
+  <section id="etape1" data-frame="step-3" hidden>
+    <h2>Traitement — elv: <span id="eleves_id">none</span></h2>
+        <h2>Jusqu'où tu es monté ?</h2>
+        <label><input type="radio" name="hauteur" value="1"> Dégaine 1</label>
+        <label><input type="radio" name="hauteur" value="2"> Dégaine 2</label>
+        <label><input type="radio" name="hauteur" value="3"> Dégaine 3</label>
+        <label><input type="radio" name="hauteur" value="4"> Dégaine 4</label>
+        <label><input type="radio" name="hauteur" value="top"> Top</label>
+        <!-- <a  data-nav-link class="lien-step-3"> Prochaine étap (sans rien validé) </a>  -->
+        <!-- ne garde pas args ... -->
+        <button id="suivant1" type="button">Suivant</button>
+    </section>
+
+    <section id="etape2" data-frame="step-4" hidden>
+        <h2>Comment as-tu grimpé ?</h2>
+        <label><input type="radio" name="type" value="moulinette"> Moulinette</label>
+        <label><input type="radio" name="type" value="moulitete"> Moulitête</label>
+        <button id="valider" type="button">Confirmer</button>
+    </section>
+
+    <section id="etape3" data-frame="step-5" hidden>
+        <p id="recap"></p>
+        <button id="submit" type="button">Valider</button>
+    </section>
+
+    <script src="{{ url_for('static', filename='saisi.js') }}"></script>
 
   <script src="{{url_for('static', filename='storage.js')}}"></script>
 </body>

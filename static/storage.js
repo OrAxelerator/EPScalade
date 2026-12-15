@@ -49,7 +49,9 @@ const elv_list = document.getElementById("liste_elv");
 const render = {
   "step-1":() => {console.log("render1 (rien)")},
   "step-2":() => {render_step_2()},
-  "step-3":() => {render_step_3()}
+  "step-3":() => {render_step_3()},
+  "step-4":() => {console.log("render - 4 !!!!!!!!!")},
+  "step-5":() => {console.log("render - 555 !!!!!!!!!")},
 
 }
 
@@ -73,6 +75,7 @@ function get_args() { // ou garder ancienne var dans html ...
 }
 
 function render_step_2() {
+  console.log("RENDER STEP 2");
   const rawHash = window.location.hash.replace(/^#/, "");
   const params = new URLSearchParams(rawHash);
   const group = params.get("group") || ""; // group ou "" pas mettre "admins" ?
@@ -93,6 +96,18 @@ function render_step_2() {
       });
     }
   }
+
+  // // pour que <a> step 3 marche et garde # car html ne peut pas le recup
+  // const fragmentActuel = window.location.hash;
+  //  if (fragmentActuel) {
+  //   console.log("FRAGMENT ACTUEL");
+  //   console.log(fragmentActuel);
+  //   // Ajoute ce fragment à tous les liens ayant la classe "garder-fragment"
+  //   document.querySelectorAll('.lien-step-3').forEach(lien => {
+      
+  //     lien.href = fragmentActuel;
+  //   });
+  // }
 }
 
 
@@ -107,10 +122,13 @@ function render_step_3() {
 
 
 function renderFromHash() {
+      console.log("renderFromHash");
+
       const rawHash = window.location.hash.replace(/^#/, "");
       const params = new URLSearchParams(rawHash);
       console.log(`params : ${params}`);
       const targetFrame = params.get("frame") || "step-1"; // ou step1 si rien ?
+      console.log(`targetFrame : ${targetFrame}`);
       const group = params.get("group") || ""; // group ou "" pas mettre "admins" ?
 
       frames.forEach((frame) => { // affichÉ seulement pages actives
@@ -123,7 +141,7 @@ function renderFromHash() {
 
       render[targetFrame]()
     }
-
+    
     document.addEventListener("click", (event) => {
       const link = event.target.closest("a[data-nav-link]"); // closet = plus proche ?
       // cherche le data-nav-link proche de l'el <a> cliquÉ
@@ -135,7 +153,7 @@ function renderFromHash() {
       event.preventDefault();
       console.log("href de windows : ", href);
       window.location.hash = href;
-      renderFromHash();
+      // renderFromHash();
 });
 
 window.addEventListener("hashchange", renderFromHash); // hash => "l'identificateur de fragment de l'URL" => #mon_args
