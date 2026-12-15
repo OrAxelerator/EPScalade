@@ -39,6 +39,7 @@ function first_time(){
     localStorage.setItem(STORAGE_KEY_data, JSON.stringify([]))
   }
 }
+
 function submit_ls(){ // revient sur page avec les elevs du groupes + localstorage
   const data = JSON.parse(localStorage.getItem(STORAGE_KEY_data))
   data.push(perf)
@@ -49,10 +50,9 @@ function submit_ls(){ // revient sur page avec les elevs du groupes + localstora
    if (fragmentActuel) {
     console.log("FRAGMENT ACTUEL");
     console.log(fragmentActuel);
-    const rawHash = window.location.hash.replace(/^#/, "");
-    const params = new URLSearchParams(rawHash);
+    const args = get_args();
     // Ajoute ce fragment à tous les liens ayant la classe "garder-fragment"
-    window.location = `/storage#frame=step-2&group=${params.get("group")}`;
+    window.location = `/storage#frame=step-2&group=${args.group}`;
    }
 }
 
