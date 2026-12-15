@@ -18,6 +18,9 @@
     <ul id="liste_elv">
     </ul>
     <a href="#frame=step-1&group=admins" data-nav-link>Back to Step 1</a>
+
+    <button class="backward">Retour etape avant </button>
+
   </section>
 
 <!-- <section data-frame="step-3" hidden>
@@ -33,16 +36,15 @@
         <label><input type="radio" name="hauteur" value="3"> Dégaine 3</label>
         <label><input type="radio" name="hauteur" value="4"> Dégaine 4</label>
         <label><input type="radio" name="hauteur" value="top"> Top</label>
-        <!-- <a  data-nav-link class="lien-step-3"> Prochaine étap (sans rien validé) </a>  -->
-        <!-- ne garde pas args ... -->
-        <button id="suivant1" type="button">Suivant</button>
+        <button class="backward">Retour etape avant </button>
     </section>
 
     <section id="etape2" data-frame="step-4" hidden>
         <h2>Comment as-tu grimpé ?</h2>
         <label><input type="radio" name="type" value="moulinette"> Moulinette</label>
         <label><input type="radio" name="type" value="moulitete"> Moulitête</label>
-        <button id="valider" type="button">Confirmer</button>
+        <button class="backward">Retour etape avant </button>
+
     </section>
 
     <section id="etape3" data-frame="step-5" hidden>
@@ -53,5 +55,7 @@
     <script src="{{ url_for('static', filename='saisi.js') }}"></script>
 
   <script src="{{url_for('static', filename='storage.js')}}"></script>
+
+  
 </body>
 </html>

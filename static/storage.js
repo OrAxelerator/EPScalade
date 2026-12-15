@@ -4,6 +4,23 @@ const STORAGE_KEY_relai = "climbing_relai_v1"
 const RELAIS_ENDPOINT = "/api/relais"
 var groupe_data = []
 
+const back = document.querySelectorAll(".backward");
+
+back.forEach(element => {
+  element.addEventListener("click", () => {
+    const args = get_args()
+    const currentStep = Number(args.step.replace("step-", ""))
+    const previousStep = Math.max(currentStep - 1, 1)
+
+    clearPerformance()
+
+    const params = new URLSearchParams({ frame: `step-${previousStep}` })
+    if (args.group) params.set("group", args.group)
+    if (previousStep >= 3 && args.elv_id) params.set("elv", args.elv_id)
+    window.location.hash = params.toString()
+  })
+});
+
 try {
   const savedGroupes = JSON.parse(localStorage.getItem(STORAGE_KEY_groupe) || "[]")
   if (Array.isArray(savedGroupes)) {
@@ -58,20 +75,12 @@ const render = {
 function get_args() { // ou garder ancienne var dans html ... 
   const rawHash = window.location.hash.replace(/^#/, "");
   const params = new URLSearchParams(rawHash);
-  const group = params.get("group") || ""; // group ou "" pas mettre "admins" ?
-  const elv_id = params.get("elv") || ""; // garder que id ou {id, nom, prenom}
-  //const voie = ...
 
-  args = {}
-  if (group != "") {
-    args.group = group;
+  return {
+    step: params.get("frame") || "step-1",
+    group: params.get("group") || "",
+    elv_id: params.get("elv") || ""
   }
-  else if (elv_id != "") {
-    args.elv_id = elv_id; 
-  }
-  // .... hmmm
-
-  return args
 }
 
 function render_step_2() {
@@ -97,17 +106,6 @@ function render_step_2() {
     }
   }
 
-  // // pour que <a> step 3 marche et garde # car html ne peut pas le recup
-  // const fragmentActuel = window.location.hash;
-  //  if (fragmentActuel) {
-  //   console.log("FRAGMENT ACTUEL");
-  //   console.log(fragmentActuel);
-  //   // Ajoute ce fragment à tous les liens ayant la classe "garder-fragment"
-  //   document.querySelectorAll('.lien-step-3').forEach(lien => {
-      
-  //     lien.href = fragmentActuel;
-  //   });
-  // }
 }
 
 
@@ -117,19 +115,21 @@ function render_step_3() {
     const elv_id = params.get("elv") || ""; // group ou "" pas mettre "admins" ?
     
     eleveLabel.textContent = elv_id;
-
 }
 
 
 function renderFromHash() {
       console.log("renderFromHash");
+      // const rawHash = window.location.hash.replace(/^#/, "");
+      // const params = new URLSearchParams(rawHash);
+      // console.log(`params : ${params}`);
+      // const targetFrame = params.get("frame") || "step-1"; // ou step1 si rien ?
+      // console.log(`targetFrame : ${targetFrame}`);
+      // const group = params.get("group") || ""; // group ou "" pas mettre "admins" ?
 
-      const rawHash = window.location.hash.replace(/^#/, "");
-      const params = new URLSearchParams(rawHash);
-      console.log(`params : ${params}`);
-      const targetFrame = params.get("frame") || "step-1"; // ou step1 si rien ?
-      console.log(`targetFrame : ${targetFrame}`);
-      const group = params.get("group") || ""; // group ou "" pas mettre "admins" ?
+      const args = get_args()
+      const targetFrame = args.step
+      const group = args.group
 
       frames.forEach((frame) => { // affichÉ seulement pages actives
         frame.hidden = frame.dataset.frame !== targetFrame;
@@ -139,11 +139,12 @@ function renderFromHash() {
         groupLabel.textContent = group;
       }
 
-      render[targetFrame]()
+      render[targetFrame]() // appel de render 
     }
     
     document.addEventListener("click", (event) => {
       const link = event.target.closest("a[data-nav-link]"); // closet = plus proche ?
+      
       // cherche le data-nav-link proche de l'el <a> cliquÉ
       if (!link) return; // click dans vent => null
 
