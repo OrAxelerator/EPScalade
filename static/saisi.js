@@ -26,10 +26,13 @@ function get_modalite(event) {
 }
 
 function clearPerformance() {
-  perf.hauteur = null
-  perf.modalite = null
-  document.querySelectorAll('input[name="hauteur"], input[name="type"]').forEach(input => {
-    input.checked = false
+  console.log("CLEAR PERF");
+  const target_frame = Number(get_args().step.slice(-1)) - 1 // recup le num de la frame "d'avant"
+  const frame = document.querySelectorAll(`[data-frame="step-${target_frame}"]`);
+  if (frame.length > 1) {console.warn("Pq plus de 1 frame selectioné avec step-",target_frame, " ?"); return};
+  const input = frame[0].querySelectorAll('input[name="hauteur"], input[name="type"]')
+  input.forEach(i => {
+    i.checked = i.checked ? !i.checked : i.checked; // inverse checked si true
   })
   document.getElementById("recap").textContent = ""
 }
