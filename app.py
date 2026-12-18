@@ -134,6 +134,9 @@ def get_groupes():
     return jsonify(grp_datas)
 
 
+@app.route("/fin-seance")
+def fin_seance():
+    return render_template("confirm_sync.html")
 
 @app.route("/api/relais")
 def get_relais():
